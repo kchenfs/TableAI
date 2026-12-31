@@ -7,6 +7,7 @@ data "archive_file" "telegram_zip" {
   type        = "zip"
   source_dir  = "${path.module}/../telegram_lambda"
   output_path = "${path.module}/telegram_lambda.zip"
+  excludes    = ["test_telegram_notifier.py", "__pycache__"]
 }
 
 variable "telegram_chat_id" {
